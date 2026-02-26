@@ -1,0 +1,15 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: notas_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: mysqlServer123
+      MYSQL_DATABASE: notas_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./notas_db.sql:/docker-entrypoint-initdb.d/01_notas_db.sql
+      - notas_mysql_data:/var/lib/mysql
+
+volumes:
+  notas_mysql_data:
